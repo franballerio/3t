@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #f4f6f8;
+    color: #0f172a;
+  }
+
+  html.dark body {
+    background-color: #0c1116;
+    color: #f1f5f9;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Material elevation surface */
+.m3-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.dark .m3-card {
+  background-color: #151c24;
+  border-color: #263241;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Serrated paper edge for receipt preview */
+.receipt-serrated-bottom {
+  background-image: linear-gradient(135deg, #ffffff 50%, transparent 50%),
+    linear-gradient(225deg, #ffffff 50%, transparent 50%);
+  background-position: bottom left;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.dark .receipt-serrated-bottom {
+  background-image: linear-gradient(135deg, #1c2530 50%, transparent 50%),
+    linear-gradient(225deg, #1c2530 50%, transparent 50%);
+}
+
+/* Subtle WhatsApp chat canvas pattern */
+.wa-chat-canvas {
+  background-color: #efeae2;
+  background-image: radial-gradient(rgba(19, 78, 46, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .wa-chat-canvas {
+  background-color: #0b141a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
