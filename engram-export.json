@@ -1,0 +1,106 @@
+{
+  "version": "0.2.0",
+  "exported_at": "2026-12-11 13:24:59.447192779",
+  "sessions": [
+    {
+      "id": "01a2102f-88cb-77f4-a5b4-f0fefb0bc5fb",
+      "project": "3t",
+      "ownership_mode": "project_owned",
+      "directory": "/home/fballerio/Projects/3t",
+      "started_at": "2026-11-25 00:52:31.123013599"
+    },
+    {
+      "id": "01a21031-0782-77c0-aa79-122866ad365f",
+      "project": "3t",
+      "ownership_mode": "project_owned",
+      "directory": "/home/fballerio/Projects/3t",
+      "started_at": "2026-11-25 00:53:14.338035289",
+      "ended_at": "2026-11-25 00:54:42"
+    },
+    {
+      "id": "01a21032-2e24-7412-8707-404ff109d3d4",
+      "project": "3t",
+      "ownership_mode": "project_owned",
+      "directory": "/home/fballerio/Projects/3t",
+      "started_at": "2026-11-25 00:54:33.468137671"
+    },
+    {
+      "id": "manual-save-3t",
+      "project": "3t",
+      "ownership_mode": "project_owned",
+      "directory": "/home/fballerio/.gemini/config/plugins/gentle-ai-engram",
+      "started_at": "2026-11-25 20:56:17.061109554"
+    }
+  ],
+  "observations": [
+    {
+      "id": 8,
+      "sync_id": "obs-fb21593c4dc24648",
+      "session_id": "manual-save-3t",
+      "type": "architecture",
+      "title": "Added Material Design 3 Dark Mode and WhatsApp dark theme to 3T Hockey",
+      "content": "**What**: Added full Material Design 3 Dark Mode support across the 3T Hockey landing page (/), interactive demo (/demo), and WhatsApp WAHA phone simulator on branch feat/landing.\n**Why**: User requested adding dark mode on top of the Material Design 3 aesthetic.\n**Where**: src/app/globals.css, src/app/layout.tsx, src/components/theme-provider.tsx, src/components/brand-logo.tsx, src/app/page.tsx, src/components/landing/interactive-preview.tsx, src/components/demo/demo-shell.tsx, src/components/demo/cashbox-view.tsx, src/components/demo/pending-ocr-view.tsx, src/components/demo/whatsapp-simulator-view.tsx, src/components/demo/operations-views.tsx, src/components/demo/modals.tsx\n**Learned**: Tailwind CSS v4 requires `@custom-variant dark (\u0026:where(.dark, .dark *));` for class-based dark mode; combining an inline `\u003chead\u003e` localStorage/prefers-color-scheme init script, `color-scheme: dark`, and CSS-toggled Sun/Moon icons avoids FOUC and SSR hydration mismatches.",
+      "project": "3t",
+      "scope": "project",
+      "topic_key": "architecture/landing-and-interactive-demo",
+      "revision_count": 3,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-11-25 21:19:37",
+      "review_after": "2027-11-25 20:56:17",
+      "created_at": "2026-11-25 20:56:17",
+      "updated_at": "2026-11-25 21:19:37.858917192",
+      "pinned": false
+    },
+    {
+      "id": 9,
+      "sync_id": "obs-cc56ca7d9238748b",
+      "session_id": "manual-save-3t",
+      "type": "architecture",
+      "title": "Generated DESIGN.md for 3T Hockey Material Design 3 Light and Dark system",
+      "content": "**What**: Created DESIGN.md documenting the complete 3T Hockey Material Design 3 design system (Light + Dark mode tokens, Tailwind v4 @custom-variant setup, typography/tabular rules, component recipes, layout patterns, and domain UX invariants).\n**Why**: User requested generating DESIGN.md based on the implemented Material Design 3 + Dark Mode UI.\n**Where**: DESIGN.md\n**Learned**: Structured using cognitive-doc-design patterns (answer first, quick path, Light/Dark token tables, and UI review checklist) with every referenced component file path verified on disk.",
+      "project": "3t",
+      "scope": "project",
+      "topic_key": "architecture/design-system",
+      "revision_count": 1,
+      "duplicate_count": 1,
+      "last_seen_at": "2026-11-25 21:48:08",
+      "review_after": "2027-11-25 21:48:08",
+      "created_at": "2026-11-25 21:48:08",
+      "updated_at": "2026-11-25 21:48:08",
+      "pinned": false
+    }
+  ],
+  "prompts": [
+    {
+      "id": 24,
+      "sync_id": "prompt-335773b132679e51",
+      "session_id": "01a2102f-88cb-77f4-a5b4-f0fefb0bc5fb",
+      "content": "interpreta los documentos de diseno para este proyecto y roast it. despues grill me para justificar las decisiones de diseno",
+      "project": "3t",
+      "created_at": "2026-11-25 00:52:31"
+    },
+    {
+      "id": 25,
+      "sync_id": "prompt-9a0949780a3a0536",
+      "session_id": "01a21032-2e24-7412-8707-404ff109d3d4",
+      "content": "interpreta los documentos de diseno para este proyecto y roast it.\n despues grill me para justificar las decisiones de diseno",
+      "project": "3t",
+      "created_at": "2026-11-25 00:54:33"
+    }
+  ],
+  "relations": [
+    {
+      "sync_id": "rel-9653d4be72c60cdd",
+      "source_id": "obs-cc56ca7d9238748b",
+      "target_id": "obs-fb21593c4dc24648",
+      "relation": "compatible",
+      "reason": "DESIGN.md documents the Material Design 3 Light/Dark design tokens and recipes extracted from the landing and interactive demo implementation.",
+      "confidence": 1,
+      "judgment_status": "judged",
+      "marked_by_actor": "agent",
+      "marked_by_kind": "agent",
+      "created_at": "2026-11-25 21:48:08",
+      "updated_at": "2026-11-29 23:13:41"
+    }
+  ]
+}
