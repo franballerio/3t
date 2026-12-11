@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3T Hockey — Tesorería y Caja Simple para Planteles Deportivos</title>
+    <meta
+      name="description"
+      content="Plataforma web y bot de WhatsApp con OCR para administrar cuotas, morosidad y caja simple de planteles de hockey."
+    />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('3t-theme');
+          var d =
+            s === 'dark' ||
+            (!s && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (d) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[#F4F6F8] text-[#0F172A] antialiased transition-colors dark:bg-[#0C1116] dark:text-[#F1F5F9]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

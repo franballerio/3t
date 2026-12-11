@@ -1,7 +1,5 @@
-'use client';
-
-import React, { useState } from 'react';
-import Link from 'next/link';
+import { useState } from 'react';
+import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
 import { CashboxView } from '@/components/demo/cashbox-view';
@@ -52,7 +50,7 @@ function PreviewFrameInner() {
         </div>
 
         <Link
-          href={activeRoute}
+          to={activeRoute}
           className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#134E2E] transition-colors hover:border-[#134E2E] hover:bg-[#E6F6EC] dark:border-[#334155] dark:bg-[#151C24] dark:text-[#4ADE80] dark:hover:border-[#4ADE80] dark:hover:bg-[#133323]"
         >
           Abrir pantalla completa en /demo

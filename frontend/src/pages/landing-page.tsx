@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router';
 import {
   ArrowRight,
   CheckCircle2,
@@ -99,7 +99,7 @@ export default function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 shadow-2xs backdrop-blur-xs dark:border-[#263241] dark:bg-[#151C24]/95">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link to="/" className="flex items-center gap-2.5">
               <BrandLogo size="sm" />
               <span className="hidden rounded-full bg-[#E6F6EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#134E2E] sm:inline-block dark:border dark:border-[#1E563B] dark:bg-[#133323] dark:text-[#6EE7B7]">
                 MVP v1
@@ -137,13 +137,13 @@ export default function LandingPage() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle compact />
             <Link
-              href="/demo?tab=whatsapp"
+              to="/demo?tab=whatsapp"
               className="hidden rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#134E2E] hover:text-[#134E2E] sm:inline-flex dark:border-[#334155] dark:bg-[#1C2530] dark:text-[#F1F5F9] dark:hover:border-[#4ADE80] dark:hover:text-[#4ADE80]"
             >
               Probar Bot WhatsApp
             </Link>
             <Link
-              href="/demo"
+              to="/demo"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#134E2E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0E3B22] dark:bg-[#1F7A4C] dark:hover:bg-[#25915A]"
             >
               Abrir Demo Interactiva
@@ -179,14 +179,14 @@ export default function LandingPage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/demo"
+                  to="/demo"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#134E2E] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0E3B22] dark:bg-[#1F7A4C] dark:hover:bg-[#25915A]"
                 >
                   Abrir Demo Interactiva
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/demo?tab=whatsapp"
+                  to="/demo?tab=whatsapp"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] shadow-2xs transition-colors hover:border-[#134E2E] hover:text-[#134E2E] dark:border-[#334155] dark:bg-[#151C24] dark:text-[#F1F5F9] dark:hover:border-[#4ADE80] dark:hover:text-[#4ADE80]"
                 >
                   Simular envío por WhatsApp
@@ -258,7 +258,7 @@ export default function LandingPage() {
                 </h2>
               </div>
               <Link
-                href="/demo?tab=pendientes"
+                to="/demo?tab=pendientes"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#E6F6EC] px-3.5 py-2 text-xs font-semibold text-[#134E2E] transition-colors hover:bg-[#D5F0DF] dark:border dark:border-[#1E563B] dark:bg-[#133323] dark:text-[#6EE7B7] dark:hover:bg-[#1A4630]"
               >
                 Probar bandeja de revisión OCR
@@ -437,7 +437,7 @@ export default function LandingPage() {
                 </p>
               </div>
               <Link
-                href="/demo"
+                to="/demo"
                 className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#134E2E] shadow-xs transition-colors hover:bg-[#E6F6EC] dark:bg-[#1F7A4C] dark:text-white dark:hover:bg-[#25915A]"
               >
                 Abrir Demo Interactiva
@@ -456,19 +456,19 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-5 font-medium">
             <Link
-              href="/demo"
+              to="/demo"
               className="hover:text-[#134E2E] dark:hover:text-[#4ADE80]"
             >
               Demo Caja Simple
             </Link>
             <Link
-              href="/demo?tab=pendientes"
+              to="/demo?tab=pendientes"
               className="hover:text-[#134E2E] dark:hover:text-[#4ADE80]"
             >
               Revisión OCR
             </Link>
             <Link
-              href="/demo?tab=whatsapp"
+              to="/demo?tab=whatsapp"
               className="hover:text-[#134E2E] dark:hover:text-[#4ADE80]"
             >
               Simulador WAHA

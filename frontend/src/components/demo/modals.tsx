@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { formatArs, getOpenChargesForPlayer } from '@/lib/cashbox-engine';

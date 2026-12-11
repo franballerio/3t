@@ -1,7 +1,5 @@
-'use client';
-
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { Link } from 'react-router';
 import {
   ChevronDown,
   CircleDollarSign,
@@ -120,7 +118,7 @@ export function DemoShell({
       <aside className="hidden w-68 shrink-0 flex-col justify-between border-r border-[#E2E8F0] bg-white px-4 py-6 lg:flex dark:border-[#263241] dark:bg-[#151C24]">
         <div className="space-y-5">
           <div className="flex items-center justify-between gap-2 px-1">
-            <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+            <Link to="/" className="inline-block transition-opacity hover:opacity-80">
               <BrandLogo />
             </Link>
             <ThemeToggle compact />
@@ -197,7 +195,7 @@ export function DemoShell({
       {/* Mobile Header + Scrollable Nav Rail */}
       <div className="border-b border-[#E2E8F0] bg-white px-4 py-3 lg:hidden dark:border-[#263241] dark:bg-[#151C24]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href="/">
+          <Link to="/">
             <BrandLogo size="sm" />
           </Link>
           <div className="flex items-center gap-2">

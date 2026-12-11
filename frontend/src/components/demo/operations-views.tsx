@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState } from 'react';
 import { formatArs, formatDisplayDate } from '@/lib/cashbox-engine';
 import type { BillingKind, TargetScope } from '@/lib/types';

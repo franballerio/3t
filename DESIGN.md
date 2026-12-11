@@ -1,6 +1,6 @@
 # Sistema de Diseño UI/UX — 3T Hockey (DESIGN.md)
 
-Sistema visual **Material Design 3 adaptado a tesorería deportiva** sobre Next.js 15 + Tailwind CSS v4, con soporte nativo **Light / Dark Mode** sin FOUC, verde institucional de cancha (`#134E2E` / `#1F7A4C`), superficies elevadas redondeadas (`.m3-card`), tipografía tabular estricta para montos en `ARS` y simulador fiel de WhatsApp (`WAHA`).
+Sistema visual **Material Design 3 adaptado a tesorería deportiva** sobre React 19 + Vite + Tailwind CSS v4, con soporte nativo **Light / Dark Mode** sin FOUC, verde institucional de cancha (`#134E2E` / `#1F7A4C`), superficies elevadas redondeadas (`.m3-card`), tipografía tabular estricta para montos en `ARS` y simulador fiel de WhatsApp (`WAHA`).
 
 ---
 
@@ -8,10 +8,10 @@ Sistema visual **Material Design 3 adaptado a tesorería deportiva** sobre Next.
 
 Para agregar nuevos módulos del roadmap (`Arbitrajes y Handicap`, `Grupos`, `Tarjetas`) manteniendo consistencia visual y de dominio:
 
-1. **Ubicar la vista en el shell:** integrar el tab o ruta dentro de `src/components/demo/demo-shell.tsx` sobre el lienzo base `bg-[#F4F6F8] dark:bg-[#0C1116]`.
+1. **Ubicar la vista en el shell:** integrar el tab o ruta dentro de `frontend/src/components/demo/demo-shell.tsx` sobre el lienzo base `bg-[#F4F6F8] dark:bg-[#0C1116]`.
 2. **Componer con tarjetas y jerarquía Material:** agrupar bloques con `.m3-card` (`rounded-2xl`), usar botones primarios `rounded-xl bg-[#134E2E] dark:bg-[#1F7A4C]` y reservar `rounded-full` exclusivamente para chips de estado y filtros segmentados.
-3. **Formatear montos e identificadores:** renderizar todo importe entero mediante `formatArs()` (`src/lib/cashbox-engine.ts`) acompañado de `.tabular-nums`, y usar `font-mono` (`GeistMono`) para `CBU/CVU`, `CUIT`, teléfonos `+E.164` y números de operación.
-4. **Validar ambos temas:** alternar `<ThemeToggle />` (`src/components/theme-provider.tsx`) verificando contraste sobre `.dark` (`#0C1116` / `#151C24`) y legibilidad de controles nativos (`<select>`, `<input type="date">`).
+3. **Formatear montos e identificadores:** renderizar todo importe entero mediante `formatArs()` (`frontend/src/lib/cashbox-engine.ts`) acompañado de `.tabular-nums`, y usar `font-mono` (`GeistMono`) para `CBU/CVU`, `CUIT`, teléfonos `+E.164` y números de operación.
+4. **Validar ambos temas:** alternar `<ThemeToggle />` (`frontend/src/components/theme-provider.tsx`) verificando contraste sobre `.dark` (`#0C1116` / `#151C24`) y legibilidad de controles nativos (`<select>`, `<input type="date">`).
 
 ---
 
@@ -19,10 +19,10 @@ Para agregar nuevos módulos del roadmap (`Arbitrajes y Handicap`, `Grupos`, `Ta
 
 | Aspecto | Implementación exacta | Archivo fuente |
 | :--- | :--- | :--- |
-| Variante por clase en Tailwind v4 | `@custom-variant dark (&:where(.dark, .dark *));` inmediatamente debajo de `@import "tailwindcss";` | `src/app/globals.css` |
-| Controles nativos del navegador | `html { color-scheme: light; }` y `html.dark { color-scheme: dark; }` para datepickers, selects y scrollbars | `src/app/globals.css` |
-| Inicialización sin parpadeo (FOUC) | Script síncrono en `<head>` leyendo `localStorage['3t-theme']` con fallback a `prefers-color-scheme: dark` + `suppressHydrationWarning` en `<html>` | `src/app/layout.tsx` |
-| Toggle determinista SSR/Cliente | `<ThemeToggle />` alterna visibilidad de `Moon` (`dark:hidden`) y `Sun` (`hidden dark:inline`) mediante CSS puro sin mismatch de hidratación | `src/components/theme-provider.tsx` |
+| Variante por clase en Tailwind v4 | `@custom-variant dark (&:where(.dark, .dark *));` inmediatamente debajo de `@import "tailwindcss";` | `frontend/src/index.css` |
+| Controles nativos del navegador | `html { color-scheme: light; }` y `html.dark { color-scheme: dark; }` para datepickers, selects y scrollbars | `frontend/src/index.css` |
+| Inicialización sin parpadeo (FOUC) | Script síncrono en `<head>` leyendo `localStorage['3t-theme']` con fallback a `prefers-color-scheme: dark` | `frontend/index.html` |
+| Toggle determinista | `<ThemeToggle />` alterna visibilidad de `Moon` (`dark:hidden`) y `Sun` (`hidden dark:inline`) mediante CSS puro | `frontend/src/components/theme-provider.tsx` |
 
 ---
 
@@ -63,17 +63,17 @@ Para agregar nuevos módulos del roadmap (`Arbitrajes y Handicap`, `Grupos`, `Ta
 
 | Elemento | Light | Dark | Archivo fuente |
 | :--- | :--- | :--- | :--- |
-| **App Bar WhatsApp** | `#075E54` · texto `#FFFFFF` | `#1F2C34` · texto `#FFFFFF` | `src/components/demo/whatsapp-simulator-view.tsx` |
-| **Chat Canvas (`.wa-chat-canvas`)** | `#EFEAE2` con patrón punteado sutil | `#0B141A` con patrón punteado sutil | `src/app/globals.css` |
-| **Outbound Player Bubble** | `#D9FDD3` · texto `#111827` | `#005C4B` · texto `#E9EDEF` | `src/components/demo/whatsapp-simulator-view.tsx` |
-| **Inbound Bot / Admin Bubble** | `#FFFFFF` · texto `#111827` | `#202C33` · texto `#E9EDEF` | `src/components/demo/whatsapp-simulator-view.tsx` |
-| **Composer Bar & Input** | Barra `#F0F2F5` · input `#FFFFFF` | Barra `#1F2C34` · input `#2A3942` · borde `#3B4A54` | `src/components/demo/whatsapp-simulator-view.tsx` |
+| **App Bar WhatsApp** | `#075E54` · texto `#FFFFFF` | `#1F2C34` · texto `#FFFFFF` | `frontend/src/components/demo/whatsapp-simulator-view.tsx` |
+| **Chat Canvas (`.wa-chat-canvas`)** | `#EFEAE2` con patrón punteado sutil | `#0B141A` con patrón punteado sutil | `frontend/src/index.css` |
+| **Outbound Player Bubble** | `#D9FDD3` · texto `#111827` | `#005C4B` · texto `#E9EDEF` | `frontend/src/components/demo/whatsapp-simulator-view.tsx` |
+| **Inbound Bot / Admin Bubble** | `#FFFFFF` · texto `#111827` | `#202C33` · texto `#E9EDEF` | `frontend/src/components/demo/whatsapp-simulator-view.tsx` |
+| **Composer Bar & Input** | Barra `#F0F2F5` · input `#FFFFFF` | Barra `#1F2C34` · input `#2A3942` · borde `#3B4A54` | `frontend/src/components/demo/whatsapp-simulator-view.tsx` |
 
 ---
 
 ## 3. Tipografía, Escala y Reglas Numéricas
 
-Las fuentes se cargan localmente mediante el paquete `geist` (`GeistSans` y `GeistMono` en `src/app/layout.tsx`) para garantizar compilación determinista sin dependencias externas en runtime.
+Las fuentes se cargan localmente mediante `@fontsource-variable/geist` y `@fontsource-variable/geist-mono` (importadas en `frontend/src/main.tsx` y mapeadas en `frontend/src/index.css`) para garantizar compilación determinista sin dependencias externas en runtime.
 
 | Nivel | Familia | Tamaño / Peso | Regla obligatoria |
 | :--- | :--- | :--- | :--- |
@@ -102,12 +102,12 @@ Las fuentes se cargan localmente mediante el paquete `geist` (`GeistSans` y `Gei
 
 | Componente | Clases base recomendadas | Referencia |
 | :--- | :--- | :--- |
-| **BrandLogo** | `<BrandLogo variant="single \| crossed" size="sm \| md" />` | `src/components/brand-logo.tsx` |
-| **Botón Primario** | `rounded-xl bg-[#134E2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0E3B22] dark:bg-[#1F7A4C] dark:hover:bg-[#25915A]` | `src/components/demo/demo-shell.tsx` |
-| **Botón Secundario** | `rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#134E2E] dark:border-[#334155] dark:bg-[#151C24] dark:text-[#F1F5F9]` | `src/components/demo/demo-shell.tsx` |
-| **Botón Rechazo / Reversión** | `rounded-xl border border-[#DC2626] bg-white text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] dark:border-[#F87171] dark:bg-[#151C24] dark:text-[#F87171] dark:hover:bg-[#3B181E]` | `src/components/demo/pending-ocr-view.tsx` |
-| **Segmented Pill Filter** | Contenedor `rounded-full border p-0.5`; opción activa `rounded-full bg-[#134E2E] text-white dark:bg-[#1F7A4C]` | `src/components/demo/cashbox-view.tsx` |
-| **Input / Select Material** | `rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs focus:border-[#134E2E] focus:outline-none dark:border-[#334155] dark:bg-[#1C2530] dark:text-[#F1F5F9]` | `src/components/demo/operations-views.tsx` |
+| **BrandLogo** | `<BrandLogo variant="single \| crossed" size="sm \| md" />` | `frontend/src/components/brand-logo.tsx` |
+| **Botón Primario** | `rounded-xl bg-[#134E2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0E3B22] dark:bg-[#1F7A4C] dark:hover:bg-[#25915A]` | `frontend/src/components/demo/demo-shell.tsx` |
+| **Botón Secundario** | `rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#134E2E] dark:border-[#334155] dark:bg-[#151C24] dark:text-[#F1F5F9]` | `frontend/src/components/demo/demo-shell.tsx` |
+| **Botón Rechazo / Reversión** | `rounded-xl border border-[#DC2626] bg-white text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] dark:border-[#F87171] dark:bg-[#151C24] dark:text-[#F87171] dark:hover:bg-[#3B181E]` | `frontend/src/components/demo/pending-ocr-view.tsx` |
+| **Segmented Pill Filter** | Contenedor `rounded-full border p-0.5`; opción activa `rounded-full bg-[#134E2E] text-white dark:bg-[#1F7A4C]` | `frontend/src/components/demo/cashbox-view.tsx` |
+| **Input / Select Material** | `rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-xs focus:border-[#134E2E] focus:outline-none dark:border-[#334155] dark:bg-[#1C2530] dark:text-[#F1F5F9]` | `frontend/src/components/demo/operations-views.tsx` |
 
 ---
 
@@ -115,12 +115,12 @@ Las fuentes se cargan localmente mediante el paquete `geist` (`GeistSans` y `Gei
 
 | Pantalla / Componente | Estructura de Layout | Regla UX de Dominio que hace cumplir |
 | :--- | :--- | :--- |
-| **Shell de Aplicación** (`src/components/demo/demo-shell.tsx`) | Sidebar fijo `w-68` en `lg:` + header y rail horizontal desplazable en móvil | Visibilidad permanente del estado de sesión `WAHA` y banner de contingencia Web al desconectarse |
-| **Caja y Resumen** (`src/components/demo/cashbox-view.tsx`) | Grilla de 4 KPI cards (`1/2/4 cols`) + tabla filtrable + drawer lateral de jugador | Exportación CSV inmediata de morosos; los jugadores `Inactivo` muestran su deuda vencida exigible; permite reversión de pagos |
-| **Pendientes OCR** (`src/components/demo/pending-ocr-view.tsx`) | Mesa de trabajo en 3 columnas iguales (`4+4+4`) sobre `lg:` | **Cero saldo a favor:** deshabilita `Aprobar Pago` mientras `Restante !== ARS 0` y muestra chip `Pago total` / `Pago parcial` |
-| **Simulador WhatsApp** (`src/components/demo/whatsapp-simulator-view.tsx`) | Barra de escenarios + 2 teléfonos lado a lado (Jugador vs. Administrador) | Selección numerada de deudas, timeout a 30m y bloqueo de reacción `👍` cuando `fastApprovalEligible === false` |
-| **Padrón, Cuotas y Gastos** (`src/components/demo/operations-views.tsx`, `src/components/demo/modals.tsx`) | Formularios superiores en cards + tablas completas y modales con header `#134E2E` | Corte mensual al día 1 (`joined_on > día 1 → paga el mes siguiente`), categorías dinámicas y reintegros sin compensar cuotas |
-| **Landing + Preview** (`src/app/page.tsx`, `src/components/landing/interactive-preview.tsx`) | Secciones alternadas (`white` / `#F4F6F8`) + preview embebido de 3 tabs en el Hero | Permite operar Caja, OCR y WhatsApp directamente desde `/` antes de pasar a `/demo` |
+| **Shell de Aplicación** (`frontend/src/components/demo/demo-shell.tsx`) | Sidebar fijo `w-68` en `lg:` + header y rail horizontal desplazable en móvil | Visibilidad permanente del estado de sesión `WAHA` y banner de contingencia Web al desconectarse |
+| **Caja y Resumen** (`frontend/src/components/demo/cashbox-view.tsx`) | Grilla de 4 KPI cards (`1/2/4 cols`) + tabla filtrable + drawer lateral de jugador | Exportación CSV inmediata de morosos; los jugadores `Inactivo` muestran su deuda vencida exigible; permite reversión de pagos |
+| **Pendientes OCR** (`frontend/src/components/demo/pending-ocr-view.tsx`) | Mesa de trabajo en 3 columnas iguales (`4+4+4`) sobre `lg:` | **Cero saldo a favor:** deshabilita `Aprobar Pago` mientras `Restante !== ARS 0` y muestra chip `Pago total` / `Pago parcial` |
+| **Simulador WhatsApp** (`frontend/src/components/demo/whatsapp-simulator-view.tsx`) | Barra de escenarios + 2 teléfonos lado a lado (Jugador vs. Administrador) | Selección numerada de deudas, timeout a 30m y bloqueo de reacción `👍` cuando `fastApprovalEligible === false` |
+| **Padrón, Cuotas y Gastos** (`frontend/src/components/demo/operations-views.tsx`, `frontend/src/components/demo/modals.tsx`) | Formularios superiores en cards + tablas completas y modales con header `#134E2E` | Corte mensual al día 1 (`joined_on > día 1 → paga el mes siguiente`), categorías dinámicas y reintegros sin compensar cuotas |
+| **Landing + Preview** (`frontend/src/pages/landing-page.tsx`, `frontend/src/components/landing/interactive-preview.tsx`) | Secciones alternadas (`white` / `#F4F6F8`) + preview embebido de 3 tabs en el Hero | Permite operar Caja, OCR y WhatsApp directamente desde `/` antes de pasar a `/demo` |
 
 ---
 
